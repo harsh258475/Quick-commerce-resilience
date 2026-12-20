@@ -1,0 +1,276 @@
+{
+  "status": "within_tolerance",
+  "LB": 42.0,
+  "UB": 42.0,
+  "gap_absolute": 0.0,
+  "gap_relative": 0.0,
+  "plan": {
+    "x": {
+      "1": 0,
+      "2": 0
+    },
+    "b": {
+      "1": 1,
+      "2": 0
+    },
+    "y": 0,
+    "z": 1
+  },
+  "seconds": 54.939811599993845,
+  "iterations": 3,
+  "history": [
+    {
+      "master": {
+        "variables": 236,
+        "integers": 6,
+        "binaries": 2,
+        "rows": 135,
+        "sos1": 120,
+        "nodes": 31133.0,
+        "objective": 32.0,
+        "code": 2,
+        "seconds": 0.4779313000035472,
+        "bound": 32.0,
+        "incumbents": 2,
+        "checks": [
+          {
+            "primal": -0.0,
+            "sos": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "scenarios": 1,
+      "plan": {
+        "x": {
+          "1": 0,
+          "2": 0
+        },
+        "b": {
+          "1": 0,
+          "2": 1
+        },
+        "y": 0,
+        "z": 0
+      },
+      "LB": 32.0,
+      "UB": 48.0,
+      "adversary": {
+        "variables": 150,
+        "integers": 6,
+        "binaries": 6,
+        "rows": 88,
+        "sos1": 60,
+        "nodes": 12501.0,
+        "objective": 47.0,
+        "code": 2,
+        "seconds": 0.24340289999963716,
+        "bound": 47.0,
+        "incumbents": 5,
+        "checks": {
+          "primal": 8.881784197001252e-16,
+          "sos": [
+            0.0
+          ]
+        }
+      },
+      "surge": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "master": {
+        "variables": 465,
+        "integers": 6,
+        "binaries": 2,
+        "rows": 268,
+        "sos1": 240,
+        "nodes": 243366.0,
+        "objective": 39.5,
+        "code": 2,
+        "seconds": 3.233904299995629,
+        "bound": 39.5,
+        "incumbents": 3,
+        "checks": [
+          {
+            "primal": -0.0,
+            "sos": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "primal": -0.0,
+            "sos": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "scenarios": 2,
+      "plan": {
+        "x": {
+          "1": 0,
+          "2": 0
+        },
+        "b": {
+          "1": 1,
+          "2": 0
+        },
+        "y": 0,
+        "z": 1
+      },
+      "LB": 39.5,
+      "UB": 42.0,
+      "adversary": {
+        "variables": 150,
+        "integers": 6,
+        "binaries": 6,
+        "rows": 88,
+        "sos1": 60,
+        "nodes": 11269.0,
+        "objective": 39.0,
+        "code": 2,
+        "seconds": 0.3296416999946814,
+        "bound": 39.0,
+        "incumbents": 4,
+        "checks": {
+          "primal": -0.0,
+          "sos": [
+            0.0
+          ]
+        }
+      },
+      "surge": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "master": {
+        "variables": 694,
+        "integers": 6,
+        "binaries": 2,
+        "rows": 401,
+        "sos1": 360,
+        "nodes": 2277509.0,
+        "objective": 42.0,
+        "code": 2,
+        "seconds": 50.13797450000129,
+        "bound": 42.0,
+        "incumbents": 4,
+        "checks": [
+          {
+            "primal": -0.0,
+            "sos": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "primal": -0.0,
+            "sos": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "primal": -0.0,
+            "sos": [
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "scenarios": 3,
+      "plan": {
+        "x": {
+          "1": 0,
+          "2": 0
+        },
+        "b": {
+          "1": 1,
+          "2": 0
+        },
+        "y": 0,
+        "z": 1
+      },
+      "LB": 42.0,
+      "UB": 42.0,
+      "adversary": {
+        "variables": 150,
+        "integers": 6,
+        "binaries": 6,
+        "rows": 88,
+        "sos1": 60,
+        "nodes": 11269.0,
+        "objective": 39.0,
+        "code": 2,
+        "seconds": 0.41514460000325926,
+        "bound": 39.0,
+        "incumbents": 4,
+        "checks": {
+          "primal": -0.0,
+          "sos": [
+            0.0
+          ]
+        }
+      },
+      "surge": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    }
+  ],
+  "detail": {
+    "surge": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "scenario_value": 42.0,
+    "scenario_metrics": {
+      "investment": 3,
+      "rejected": 0.0,
+      "waiting": 3.5,
+      "boarding": 0.0,
+      "off_service_cost": 28.5,
+      "off_service": 11.5,
+      "icu_use": 0.8888888888888888,
+      "ward_use": 1.0,
+      "or_use": 0.7083333333333334
+    },
+    "sp_status": 2
+  },
+  "case": "synthetic-2types-3days",
+  "policy": "baseline",
+  "engine": "kkt"
+}

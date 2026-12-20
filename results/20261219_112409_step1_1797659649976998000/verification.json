@@ -1,0 +1,37 @@
+[
+  {
+    "case": "expansion",
+    "mode": "pes",
+    "reference": 9.0,
+    "ccg": 9.0
+  },
+  {
+    "case": "expansion",
+    "mode": "ts",
+    "reference": 1.0,
+    "ccg": 1.0
+  },
+  {
+    "case": "near",
+    "charge": 0.0,
+    "objective": 10.0
+  },
+  {
+    "case": "tie",
+    "charge": 0.0,
+    "objective": 4.0
+  },
+  {
+    "case": "tie",
+    "charge": 0.5,
+    "objective": 0.0
+  },
+  {
+    "case": "tiny",
+    "seed": 0,
+    "plans": 24,
+    "scenarios": 10,
+    "reference": 46.33892992528638,
+    "fixed_sp": 46.338929925286386
+  }
+]

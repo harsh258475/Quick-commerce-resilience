@@ -15,9 +15,30 @@ Deviations / assumptions (paper is ambiguous or inconsistent):
     Use h_scale to shrink it if you want comparable magnitudes.
 """
 import itertools
+import os
+import warnings
+
+
+# Set CPU thread limits before importing numerical libraries.
+for _thread_var in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+                    "NUMEXPR_NUM_THREADS"):
+    os.environ[_thread_var] = str(os.cpu_count() or 1)
+
 import numpy as np
 import gurobipy as gp
 from gurobipy import GRB
+
+
+def get_acceleration_info():
+    """Report CPU availability and the CUDA device available to scenario generation."""
+    info = {"cpu_count": os.cpu_count() or 1, "gpu_name": None, "gpu_error": None}
+    try:
+        import torch
+        if torch.cuda.is_available():
+            info["gpu_name"] = torch.cuda.get_device_name(0)
+    except (ImportError, OSError, RuntimeError) as exc:
+        info["gpu_error"] = f"{type(exc).__name__}: {exc}"
+    return info
 
 
 def make_data(nI=10, nJ=50, seed=0, p_star=0.001, p_range=(0.0, 0.06),
@@ -41,8 +62,7 @@ def make_data(nI=10, nJ=50, seed=0, p_star=0.001, p_range=(0.0, 0.06),
                 p=p, p_star=p_star, beta=beta, D=d.sum())
 
 
-def scenarios(p, p_star):
-    """Return (up, P): up[k,i]=1 if store i not internally disrupted (i in I_k); P[k]."""
+def _cpu_scenarios(p, p_star):
     nI = len(p)
     up = np.array(list(itertools.product([1, 0], repeat=nI)), dtype=int)
     R = np.prod(np.where(up == 1, 1 - p, p), axis=1)
@@ -53,13 +73,47 @@ def scenarios(p, p_star):
     return up, P
 
 
+def scenarios(p, p_star, prefer_gpu=True):
+    """Return scenario states and probabilities, using CUDA when available."""
+    nI = len(p)
+    if prefer_gpu:
+        try:
+            import torch
+            if torch.cuda.is_available():
+                device = torch.device("cuda")
+                scenario_ids = torch.arange(1 << nI, device=device, dtype=torch.int64)
+                store_ids = torch.arange(nI, device=device, dtype=torch.int64)
+                up_t = ((scenario_ids[:, None] >> store_ids[None, :]) & 1).to(torch.int64)
+                p_t = torch.as_tensor(p, dtype=torch.float64, device=device)
+                R = torch.prod(torch.where(up_t == 1, 1.0 - p_t, p_t), dim=1)
+                P_t = (1.0 - p_star) * R
+                empty = up_t.sum(dim=1) == 0
+                P_t = torch.where(
+                    empty,
+                    torch.as_tensor(p_star + (1.0 - p_star) * torch.prod(p_t).item(),
+                                    dtype=torch.float64, device=device),
+                    P_t,
+                )
+                up = up_t.cpu().numpy().astype(int)
+                P = P_t.cpu().numpy()
+                assert abs(P.sum() - 1) < 1e-9
+                return up, P
+        except (ImportError, OSError, RuntimeError) as exc:
+            warnings.warn(
+                f"GPU scenario generation failed; using CPU instead: {exc}",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+    return _cpu_scenarios(p, p_star)
+
+
 def build_and_solve(dat, risk_averse=False, alpha=0.95, time_limit=36000,
                     mip_gap=1e-4, verbose=True):
     I, J = range(dat['nI']), range(dat['nJ'])
     d, a, c, b, f, g, h, e, rho = (dat[k] for k in
                                    ['d', 'a', 'c', 'b', 'f', 'g', 'h', 'e', 'rho'])
     D, beta = dat['D'], dat['beta']
-    up, P = scenarios(dat['p'], dat['p_star'])
+    up, P = scenarios(dat['p'], dat['p_star'],True)
     K = range(len(P))
     adj = 1.0 / (1.0 - rho)  # 1/(1-rho_ij)
 
@@ -67,6 +121,10 @@ def build_and_solve(dat, risk_averse=False, alpha=0.95, time_limit=36000,
     m.Params.OutputFlag = 1 if verbose else 0
     m.Params.TimeLimit = time_limit
     m.Params.MIPGap = mip_gap
+    # 0 lets Gurobi use all available logical processors.
+    m.Params.Threads = 0
+    # Gurobi solves the MILP on CPU; this selects the barrier method for LP relaxations.
+    m.Params.Method = 2
 
     q = m.addVars(I, vtype=GRB.BINARY, name="q")
     r = m.addVars(I, vtype=GRB.BINARY, name="r")
@@ -151,19 +209,102 @@ def build_and_solve(dat, risk_averse=False, alpha=0.95, time_limit=36000,
     cvar_emp = float(np.average(tail, weights=P[order][cum >= alpha]))
     res = dict(selected=int(rv.sum()), protected=int(qv.sum()), q=qv, r=rv, w=w,
                RMI_total=float(rmi.sum()), RMI_by_store=rmi, mean_cost=mean_cost,
-               VaR=var_emp, CVaR=cvar_emp, obj=m.ObjVal, gap=m.MIPGap)
+               VaR=var_emp, CVaR=cvar_emp, obj=m.ObjVal, gap=m.MIPGap,
+               solve_time_sec=float(m.Runtime))
     return res
 
 
+def _print_table(title, headers, rows):
+    """Print a compact, aligned text table."""
+    widths = [
+        max(len(str(row[column])) for row in [headers] + rows)
+        for column in range(len(headers))
+    ]
+    border = "+-" + "-+-".join("-" * width for width in widths) + "-+"
+
+    print(f"\n{title}")
+    print(border)
+    for row_index, row in enumerate([headers] + rows):
+        print("| " + " | ".join(
+            str(value).ljust(widths[column])
+            for column, value in enumerate(row)
+        ) + " |")
+        if row_index == 0:
+            print(border)
+    print(border)
+
+
 if __name__ == "__main__":
-    # start small to debug: nI=6, nJ=10 -> 64 scenarios, then scale to nI=10, nJ=50
-    for label, ps, pr in [("low risk", 0.001, (0, 0.06)), ("high risk", 0.01, (0.06, 0.15))]:
-        dat = make_data(nI=6, nJ=30, p_star=ps, p_range=pr, h_scale=0.01)
+    acceleration = get_acceleration_info()
+    if acceleration["gpu_name"]:
+        print(f"Hardware: {acceleration['cpu_count']} logical CPU threads; "
+              f"GPU: {acceleration['gpu_name']} (scenario generation); "
+              "Gurobi MILP: CPU")
+    else:
+        gpu_detail = acceleration["gpu_error"] or "CUDA is not available"
+        print(f"Hardware: {acceleration['cpu_count']} logical CPU threads; "
+              f"GPU: unavailable ({gpu_detail}); scenario generation and "
+              "Gurobi MILP will use CPU")
+    # Start small to debug: nI=6, nJ=10 -> 64 scenarios, then scale to nI=10, nJ=50.
+    cases = [
+        ("low risk", 0.001, (0.0, 0.06)),
+        ("high risk", 0.01, (0.06, 0.15)),
+    ]
+    results = []
+    for label, ps, pr in cases:
+        dat = make_data(nI=10   , nJ=15, p_star=ps, p_range=pr, h_scale=0.01)
         rn = build_and_solve(dat, risk_averse=False, verbose=True)
-        print(f"[{label}] RN: sel/prot={rn['selected']}/{rn['protected']} "
-              f"EC={rn['mean_cost']:.2f} RMI={rn['RMI_total']:.0f}")
+        risk_averse_results = []
         for al in (0.5, 0.75, 0.9, 0.95, 0.99):
-            ra = build_and_solve(dat, risk_averse=True, alpha=al, verbose=True)
-            print(f"   RA a={al}: sel/prot={ra['selected']}/{ra['protected']} "
-                  f"CVaR={ra['CVaR']:.2f} VaR={ra['VaR']:.2f} mean={ra['mean_cost']:.2f} "
-                  f"RMI={ra['RMI_total']:.0f}")
+            ra = build_and_solve(dat, risk_averse=True, alpha=al, verbose=False)
+            risk_averse_results.append((al, ra))
+        results.append((label, ps, pr, rn, risk_averse_results))
+
+    risk_neutral_rows = [
+        ("Mean cost", *(f"{case[3]['mean_cost']:,.2f}" for case in results)),
+        ("No. of dark stores selected (protected)", *(
+            f"{case[3]['selected']} ({case[3]['protected']})" for case in results
+        )),
+        ("RMI", *(f"{case[3]['RMI_total']:,.0f}" for case in results)),
+        ("Solver time (s)", *(f"{case[3]['solve_time_sec']:.2f}" for case in results)),
+    ]
+    risk_neutral_headers = ["Metric"] + [
+        f"p* = {ps:g}; p_i = [{pr[0]:g}, {pr[1]:g}]"
+        for _, ps, pr, _, _ in results
+    ]
+    _print_table("Risk-neutral solutions", risk_neutral_headers, risk_neutral_rows)
+
+    risk_averse_metrics = (
+        ("CVaR", "CVaR"),
+        ("VaR", "VaR"),
+        ("Mean cost", "mean_cost"),
+        ("No. of dark stores selected (protected)", "stores"),
+        ("RMI", "RMI_total"),
+        ("Solver time (s)", "solve_time_sec"),
+    )
+    for _, ps, pr, _, risk_averse_results in results:
+        rows = []
+        for metric, result_key in risk_averse_metrics:
+            if result_key == "stores":
+                values = [
+                    f"{ra['selected']} ({ra['protected']})"
+                    for _, ra in risk_averse_results
+                ]
+            elif result_key in ("RMI_total", "solve_time_sec"):
+                values = [
+                    f"{ra[result_key]:,.0f}" if result_key == "RMI_total"
+                    else f"{ra[result_key]:.2f}"
+                    for _, ra in risk_averse_results
+                ]
+            else:
+                values = [f"{ra[result_key]:,.2f}" for _, ra in risk_averse_results]
+            rows.append((metric, *values))
+
+        headers = ["Confidence level (alpha)"] + [
+            f"{alpha:g}" for alpha, _ in risk_averse_results
+        ]
+        _print_table(
+            f"Risk-averse solutions: p* = {ps:g}, p_i = [{pr[0]:g}, {pr[1]:g}]",
+            headers,
+            rows,
+        )

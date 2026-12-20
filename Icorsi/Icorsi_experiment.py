@@ -13,8 +13,8 @@ VERIFY_SEEDS = 1      # Number of random tiny checks in Step 1
 ENGINE = "kkt"       # "auto" enumerates tiny, uses KKT otherwise
                       # "kkt" uses Gurobi CCG even on tiny
                       # "enum" enumerates tiny or small (small can be slow)
-THREADS = 10
-TIME_LIMIT = 3600     # Seconds per optimization
+THREADS = 0             # Gurobi chooses the maximum useful CPU threads; set to 10 for the prior configuration.
+TIME_LIMIT = 7200     # Seconds per optimization
 TOL = 0.00001         # Absolute CCG gap in planning units
 RESULTS_DIR = "results"
 BIG_TIERS = ["rml", "safdarjung", "aiims"]  # Step 6 only. Remove a size to skip it.
@@ -801,6 +801,7 @@ def model(name, threads):
     gp, G = need_gurobi()
     m = gp.Model(name)
     m.Params.OutputFlag = 0
+    # Gurobi uses CPU threads; its optimizer does not support GPU execution.
     m.Params.Threads = threads
     m.Params.MIPGap = m.Params.MIPGapAbs = 0
     m.Params.IntFeasTol = m.Params.FeasibilityTol = m.Params.OptimalityTol = 1e-9
@@ -977,11 +978,12 @@ def result(start, status, lo, hi, p, history, detail=None):
     )
 
 
-def run_ccg(I, charge=0.0, mode="pes", limit=3600, threads=2, delta=ATOL, fixed=None):
+def run_ccg(I, charge=0.0, mode="pes", limit=3600, threads=THREADS, delta=ATOL, fixed=None):
     if mode not in ("pes", "ts") or charge < 0 or delta < 0:
         raise ValueError("CCG settings")
     duration = "no time limit" if limit is None else f"{limit}s"
-    print_instance(I, f"KKT/CCG | {threads} threads | {duration} | absolute tolerance {delta:g} | MIPGap 0", mode, charge, fixed)
+    thread_label = "automatic (Gurobi-selected)" if threads == 0 else f"{threads} threads"
+    print_instance(I, f"KKT/CCG | {thread_label} | {duration} | absolute tolerance {delta:g} | MIPGap 0", mode, charge, fixed)
     if limit is None:
         limit = math.inf
     start = clock()
@@ -1054,7 +1056,8 @@ def run_ccg(I, charge=0.0, mode="pes", limit=3600, threads=2, delta=ATOL, fixed=
 
 def enumerate_lp(I, charge=0.0, mode="pes", limit=3600, fixed=None, paths=None):
     """Small reference. Ties between plans keep the first enumerated minimizer."""
-    print_instance(I, f"LP enumeration | {THREADS} threads | {limit}s", mode, charge, fixed)
+    thread_label = "automatic (Gurobi-selected)" if THREADS == 0 else f"{THREADS} threads"
+    print_instance(I, f"LP enumeration | {thread_label} | {limit}s", mode, charge, fixed)
     start = clock()
     if fixed is None and len(I["W"]) > 3:
         raise ValueError("Use KKT for larger tiers")
@@ -1404,7 +1407,7 @@ def run_step(step):
     progress("Step", step, "| live log", PROGRESS_LOG.resolve())
     if ENGINE not in ("auto", "enum", "kkt"):
         raise ValueError("Choose auto, enum or kkt for ENGINE.")
-    if min(VERIFY_SEEDS, SEEDS, THREADS) <= 0 or (step != 8 and TIME_LIMIT <= 0) or min(TOL, DRAWS) < 0:
+    if min(VERIFY_SEEDS, SEEDS) <= 0 or THREADS < 0 or (step != 8 and TIME_LIMIT <= 0) or min(TOL, DRAWS) < 0:
         raise ValueError("Check seed counts, threads, time limit, tolerance and draws.")
     path = Path(RESULTS_DIR) / (time.strftime("%Y%m%d_%H%M%S") + f"_step{step}_{time.time_ns()}")
     path.mkdir(parents=True)
@@ -1450,7 +1453,7 @@ def run_step(step):
     finally:
         meta["total_seconds"] = clock() - start
         path.mkdir(parents=True, exist_ok=True)
-        (path / "run.json").write_text(json.dumps(meta, indent=2))
+        (path / "run.json").write_text(json.dumps(meta, indent=2, default=str))
 
 
 def step1_check_model():
@@ -1519,6 +1522,7 @@ def step10_paper_sensitivity_analysis():
     return path
 
 
+
 def step11_paper_scalability_analysis():
     import paper_experiments as experiments
     path = experiments.scalability(globals())
@@ -1545,16 +1549,16 @@ def main():
     # step11_paper_scalability_analysis()  # Finite-plan CCG and LP enumeration
 
      # PHASE 1 — Mathematical verification
-    step1_check_model()
+    # step1_check_model()
 
-    # PHASE 2 — Original SOS1 algorithm
-    step8_small_test()
+    # # PHASE 2 — Original SOS1 algorithm
+    # step8_small_test()
 
-    # PHASE 3 — Main research experiments
-    step9_paper_policy_comparison()
+    # # PHASE 3 — Main research experiments
+    # step9_paper_policy_comparison()
 
-    # PHASE 4 — Sensitivity analysis
-    step10_paper_sensitivity_analysis()
+    # # PHASE 4 — Sensitivity analysis
+    # step10_paper_sensitivity_analysis()
 
     # PHASE 5 — Computational scalability
     step11_paper_scalability_analysis()

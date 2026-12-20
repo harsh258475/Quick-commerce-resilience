@@ -1,0 +1,132 @@
+{
+  "step": 1,
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "settings": {
+    "TIER": "rml",
+    "SEEDS": 1,
+    "VERIFY_SEEDS": 1,
+    "ENGINE": "kkt",
+    "THREADS": 0,
+    "TIME_LIMIT": 3600,
+    "TOL": 1e-05,
+    "RESULTS_DIR": "results",
+    "BIG_TIERS": [
+      "rml",
+      "safdarjung",
+      "aiims"
+    ],
+    "PEN_RATIO": 2.0,
+    "R_OFF": 3.0,
+    "L": 2,
+    "GAMMA": null,
+    "LOAD": 1.0,
+    "COST_SCALE": 1.0,
+    "OR_HOURS": 8.0,
+    "READY": 0.0,
+    "DRAWS": 10,
+    "SENSITIVITY": {
+      "Lsurge": [
+        1,
+        3
+      ],
+      "Gam": [
+        1,
+        4
+      ],
+      "pen_ratio": [
+        1.0,
+        4.0
+      ],
+      "r_off": [
+        0.0,
+        6.0
+      ],
+      "load": [
+        0.7,
+        1.25
+      ],
+      "cost_scale": [
+        0.25,
+        1.5
+      ],
+      "discharge": [
+        0.8
+      ]
+    },
+    "SOURCES": {
+      "activity": "https://www.mohfw-dohfw.gov.in/static/uploads/2025/09/45b06af4508a53a059c74efc930d955e.pdf",
+      "beds": "https://sansad.in/getFile/debatestextmk/18/IV/07.02.2025.pdf?source=loksabhadocs#page=301",
+      "icu_ot": "https://sansad.in/getFile/annex/271/AU2662_6AITah.pdf?source=pqars#page=3",
+      "aiims_activity": "https://ncr-105-122.primenet.in/images/pdf/annual_reports/Annual%20Report-2024-25_english.pdf#page=11",
+      "aiims_capacity": "https://sansad.in/getFile/rsnew/Committee_site/Committee_File/ReportFile/14/212/171_2026_3_18.pdf?source=rajyasabha#page=18"
+    },
+    "PROFILES": {
+      "rml": {
+        "beds": 1538,
+        "icu": 139,
+        "ot": 21,
+        "admissions": 82926,
+        "days": 349,
+        "major": 13462,
+        "period": "2024-01-01 to 2024-12-14",
+        "capacity": "LS 741 + RS 2662"
+      },
+      "safdarjung": {
+        "beds": 2995,
+        "icu": 305,
+        "ot": 57,
+        "admissions": 133997,
+        "days": 274,
+        "major": 35705,
+        "period": "2024-01-01 to 2024-09-30",
+        "capacity": "LS 741 + RS 2662"
+      },
+      "aiims": {
+        "beds": 3335,
+        "icu": 352,
+        "ot": 86,
+        "admissions": 361236,
+        "days": 365,
+        "major": null,
+        "period": "FY 2024-25, institute-wide",
+        "capacity": "Report 171, functional, March 2026"
+      }
+    },
+    "WARD_FILL": 0.85,
+    "ICU_FILL": 0.9,
+    "ICU_TREATMENT_DAYS": 4.0,
+    "MAJOR_HOURS": 2.5,
+    "SURGE_EXTRA": 0.3,
+    "WARD_ADD_SHARE": 0.05,
+    "EXPANSION": {
+      "rml": [
+        11,
+        9,
+        18
+      ],
+      "safdarjung": [
+        10,
+        3,
+        6
+      ],
+      "aiims": [
+        9,
+        9,
+        26
+      ]
+    },
+    "PROGRESS_SECONDS": 5,
+    "PROGRESS_LOG": "results\\progress_20261219_112409_21712.log",
+    "ATOL": 1e-05,
+    "CHECK": 2e-06
+  },
+  "gurobi": [
+    14,
+    0,
+    0
+  ],
+  "status": "finished_check_individual_statuses",
+  "total_seconds": 3.026260900001944
+}

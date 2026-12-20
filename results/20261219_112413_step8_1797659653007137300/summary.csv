@@ -1,0 +1,2 @@
+case,policy,charge,status,LB,UB,gap_absolute,gap_relative,seconds,wall_seconds,engine,iterations,plan,surge,scenario_value,investment,rejected,waiting,boarding,off_service,off_service_cost,icu_use,ward_use,or_use
+simple,baseline,0.0,within_tolerance,56.25,56.25,0.0,0.0,32211.448533199997,32211.4505812,kkt,4,"{""x"": {""1"": 0, ""2"": 0}, ""b"": {""1"": 1, ""2"": 0}, ""y"": 1, ""z"": 0}","[(0, 3), (1, 2)]",56.25000000000001,5,1.0,1.75,0.0,14.875,37.00000000000001,0.5937500000000001,0.9861111111111112,0.9270833333333331

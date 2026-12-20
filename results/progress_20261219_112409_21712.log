@@ -1,0 +1,430 @@
+[11:24:09] Step 1 | live log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\progress_20261219_112409_21712.log
+[11:24:10] Step 1 verification only | RML calibration check and synthetic solver tests
+[11:24:10] ==============================================================================
+INSTANCE tiny-s0 boarding test | 3 periods | 3 types | 2 wards
+Direct follower LP | fixed beds, no investments or surges | policy pes | placement charge 0
+Base beds 5 (including ICU) | ward beds 0 | ICU 5 | OR hours/period 0
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     21.8304                -
+1               0                   0                2     17.0857                1
+2               0                   0                3     28.2412                1
+Budget 41.776503 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 13.7761)
+Conversion to ICU up to 1 beds total | cost/bed 2.61964
+Surge duration L=3 | Gamma=1 | period caps [1, 1, 1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.13536570363086} | initial boarding {0: 3.0}
+Demand by period | constant values apply to every period
+Type 0 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/2.58758 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10.101/13.716 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 2.0465
+Type 1 | home 2 | reject 9.241/14.522 | wait 0/0 | discharge 0.295899 0.258725 | placement 2.3094 0
+Type 2 | home 1 | reject 9.9433/13.144 | wait 1.8895/3.0124 | discharge 0.337014 0.313171 | placement 0 1.6229
+==============================================================================
+[11:24:10] ==============================================================================
+INSTANCE tiny-s0 expansion test | 1 periods | 3 types | 2 wards
+LP enumeration | automatic (Gurobi-selected) | 3600s | policy pes | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1           2                -
+1          9.0331             6.32314                2           2                1
+2          10.627             7.43858                3           2                1
+Budget 1 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.5 hours each, cost 1)
+Conversion to ICU up to 1 beds total | cost/bed 2
+Surge duration L=1 | Gamma=1 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 1 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:10] Enumeration | plan 1 of 2 | scenario 1 of 4
+[11:24:10] ==============================================================================
+INSTANCE tiny-s0 expansion test | 1 periods | 3 types | 2 wards
+KKT/CCG | automatic (Gurobi-selected) | 30s | absolute tolerance 1e-05 | MIPGap 0 | policy pes | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1           2                -
+1          9.0331             6.32314                2           2                1
+2          10.627             7.43858                3           2                1
+Budget 1 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.5 hours each, cost 1)
+Conversion to ICU up to 1 beds total | cost/bed 2
+Surge duration L=1 | Gamma=1 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 1 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:10] CCG iteration 1 | scenarios 1 | elapsed 0.0 s
+[11:24:10] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:10] MP optimal solutions 2 bound 4.0 seconds 0.052
+[11:24:10] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] SP optimal solutions 2 bound 24.0 seconds 0.026
+[11:24:11] CCG 1 LB 4.0 UB 24.0 | absolute gap 20.0 | relative gap 83.333333%
+[11:24:11] CCG iteration 2 | scenarios 2 | elapsed 0.1 s
+[11:24:11] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] MP optimal solutions 2 bound 9.0 seconds 0.029
+[11:24:11] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] SP optimal solutions 2 bound 8.0 seconds 0.2
+[11:24:11] CCG 2 LB 9.0 UB 9.0 | absolute gap 0.0 | relative gap 0.000000%
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 expansion test | 1 periods | 3 types | 2 wards
+LP enumeration | automatic (Gurobi-selected) | 3600s | policy ts | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1           2                -
+1          9.0331             6.32314                2           2                1
+2          10.627             7.43858                3           2                1
+Budget 1 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.5 hours each, cost 1)
+Conversion to ICU up to 1 beds total | cost/bed 2
+Surge duration L=1 | Gamma=1 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 1 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] Enumeration | plan 1 of 2 | scenario 1 of 4
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 expansion test | 1 periods | 3 types | 2 wards
+KKT/CCG | automatic (Gurobi-selected) | 30s | absolute tolerance 1e-05 | MIPGap 0 | policy ts | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1           2                -
+1          9.0331             6.32314                2           2                1
+2          10.627             7.43858                3           2                1
+Budget 1 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.5 hours each, cost 1)
+Conversion to ICU up to 1 beds total | cost/bed 2
+Surge duration L=1 | Gamma=1 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 1 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] CCG iteration 1 | scenarios 1 | elapsed 0.0 s
+[11:24:11] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] MP optimal solutions 1 bound 0.0 seconds 0.01
+[11:24:11] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] SP optimal solutions 2 bound 20.0 seconds 0.02
+[11:24:11] CCG 1 LB 0.0 UB 20.0 | absolute gap 20.0 | relative gap 100.000000%
+[11:24:11] CCG iteration 2 | scenarios 2 | elapsed 0.0 s
+[11:24:11] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] MP optimal solutions 1 bound 1.0 seconds 0.009
+[11:24:11] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] SP optimal solutions 1 bound -0.0 seconds 0.058
+[11:24:11] CCG 2 LB 1.0 UB 1.0 | absolute gap 0.0 | relative gap 0.000000%
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 near-tie test | 1 periods | 3 types | 2 wards
+LP enumeration | automatic (Gurobi-selected) | 3600s | policy pes | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     15.4492                -
+1          9.0331             6.32314                2     12.0915                1
+2          10.627             7.43858                3     19.9861                1
+Budget 0 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 9.74924)
+Conversion to ICU up to 1 beds total | cost/bed 1.85391
+Surge duration L=1 | Gamma=0 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 1 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 0
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] Enumeration | plan 1 of 1 | scenario 1 of 1
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 near-tie test | 1 periods | 3 types | 2 wards
+KKT/CCG | automatic (Gurobi-selected) | 30s | absolute tolerance 1e-05 | MIPGap 0 | policy pes | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     15.4492                -
+1          9.0331             6.32314                2     12.0915                1
+2          10.627             7.43858                3     19.9861                1
+Budget 0 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 9.74924)
+Conversion to ICU up to 1 beds total | cost/bed 1.85391
+Surge duration L=1 | Gamma=0 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 1 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 0
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] CCG iteration 1 | scenarios 1 | elapsed 0.0 s
+[11:24:11] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] MP optimal solutions 2 bound 10.0 seconds 0.016
+[11:24:11] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] SP optimal solutions 1 bound 10.0 seconds 0.045
+[11:24:11] CCG 1 LB 10.0 UB 10.0 | absolute gap 0.0 | relative gap 0.000000%
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 tie test | 1 periods | 3 types | 2 wards
+LP enumeration | automatic (Gurobi-selected) | 3600s | policy pes | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     15.4492                -
+1          9.0331             6.32314                2     12.0915                1
+2          10.627             7.43858                3     19.9861                1
+Budget 0 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 9.74924)
+Conversion to ICU up to 1 beds total | cost/bed 1.85391
+Surge duration L=1 | Gamma=0 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] Enumeration | plan 1 of 1 | scenario 1 of 1
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 tie test | 1 periods | 3 types | 2 wards
+KKT/CCG | automatic (Gurobi-selected) | 30s | absolute tolerance 1e-05 | MIPGap 0 | policy pes | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     15.4492                -
+1          9.0331             6.32314                2     12.0915                1
+2          10.627             7.43858                3     19.9861                1
+Budget 0 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 9.74924)
+Conversion to ICU up to 1 beds total | cost/bed 1.85391
+Surge duration L=1 | Gamma=0 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] CCG iteration 1 | scenarios 1 | elapsed 0.0 s
+[11:24:11] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] MP optimal solutions 2 bound 4.0 seconds 0.015
+[11:24:11] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] SP optimal solutions 1 bound 4.0 seconds 0.019
+[11:24:11] CCG 1 LB 4.0 UB 4.0 | absolute gap 0.0 | relative gap 0.000000%
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 tie test | 1 periods | 3 types | 2 wards
+LP enumeration | automatic (Gurobi-selected) | 3600s | policy pes | placement charge 0.5
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     15.4492                -
+1          9.0331             6.32314                2     12.0915                1
+2          10.627             7.43858                3     19.9861                1
+Budget 0 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 9.74924)
+Conversion to ICU up to 1 beds total | cost/bed 1.85391
+Surge duration L=1 | Gamma=0 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] Enumeration | plan 1 of 1 | scenario 1 of 1
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 tie test | 1 periods | 3 types | 2 wards
+KKT/CCG | automatic (Gurobi-selected) | 30s | absolute tolerance 1e-05 | MIPGap 0 | policy pes | placement charge 0.5
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 0.5
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     15.4492                -
+1          9.0331             6.32314                2     12.0915                1
+2          10.627             7.43858                3     19.9861                1
+Budget 0 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 9.74924)
+Conversion to ICU up to 1 beds total | cost/bed 1.85391
+Surge duration L=1 | Gamma=0 | period caps [1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.0} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 1 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 1 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 0.5
+Type 2 | base 0 (constant) | surge increment 0 (constant) | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/1.93404 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/20 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 4
+Type 1 | home 2 | reject 10/10 | wait 0/0 | discharge 0.295899 0.258725 | placement 0 0
+Type 2 | home 1 | reject 10/10 | wait 1.8895/1.8895 | discharge 0.337014 0.313171 | placement 0 0
+==============================================================================
+[11:24:11] CCG iteration 1 | scenarios 1 | elapsed 0.0 s
+[11:24:11] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] MP optimal solutions 1 bound 0.0 seconds 0.008
+[11:24:11] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:11] SP optimal solutions 1 bound -0.0 seconds 0.019
+[11:24:11] CCG 1 LB 0.0 UB 0.0 | absolute gap 0.0 | relative gap 0.000000%
+[11:24:11] ==============================================================================
+INSTANCE tiny-s0 | 3 periods | 3 types | 2 wards
+LP enumeration | automatic (Gurobi-selected) | 3600s | policy pes | placement charge 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 4.12163
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     21.8304                -
+1          9.0331             6.32314                2     17.0857                1
+2          10.627             7.43858                3     28.2412                1
+Budget 41.776503 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 13.7761)
+Conversion to ICU up to 1 beds total | cost/bed 2.61964
+Surge duration L=2 | Gamma=2 | period caps [1, 1, 1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.13536570363086} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 2.01992 2.03256 1.88943 | surge increment 0.701911 0.930531 0.924429 | OR hours/admission 0.5
+Type 1 | base 2.36866 2.38348 2.21565 | surge increment 0.955 0.939671 0.95627 | OR hours/admission 0.5
+Type 2 | base 1.39395 1.40267 1.3039 | surge increment 0.485738 0.420467 0.571258 | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/2.58758 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10.101/13.716 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 2.0465
+Type 1 | home 2 | reject 9.241/14.522 | wait 0/0 | discharge 0.295899 0.258725 | placement 2.3094 0
+Type 2 | home 1 | reject 9.9433/13.144 | wait 1.8895/3.0124 | discharge 0.337014 0.313171 | placement 0 1.6229
+==============================================================================
+[11:24:11] Enumeration | plan 1 of 24 | scenario 1 of 10
+[11:24:12] ==============================================================================
+INSTANCE tiny-s0 | 3 periods | 3 types | 2 wards
+KKT/CCG | automatic (Gurobi-selected) | 30s | absolute tolerance 1e-05 | MIPGap 0 | policy pes | placement charge 0
+Fixed plan {'x': {1: 0, 2: 0}, 'y': 0, 'z': 0, 'b': {1: 0, 2: 0}} | investment 0
+Base beds 24.6596 (including ICU) | ward beds 19.6596 | ICU 5 | OR hours/period 4.12163
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             5                   3                1     21.8304                -
+1          9.0331             6.32314                2     17.0857                1
+2          10.627             7.43858                3     28.2412                1
+Budget 41.776503 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+0.412163 hours each, cost 13.7761)
+Conversion to ICU up to 1 beds total | cost/bed 2.61964
+Effective beds by unit {1: 9.033055271057059, 2: 10.626540478400546, 0: 5.0} (0 = ICU) | OR hours/period 4.12163
+Surge duration L=2 | Gamma=2 | period caps [1, 1, 1]
+ICU eligible [0] | waiting eligible [2] | initial queue {2: 0.13536570363086} | initial boarding {0: 0.0}
+Demand by period | constant values apply to every period
+Type 0 | base 2.01992 2.03256 1.88943 | surge increment 0.701911 0.930531 0.924429 | OR hours/admission 0.5
+Type 1 | base 2.36866 2.38348 2.21565 | surge increment 0.955 0.939671 0.95627 | OR hours/admission 0.5
+Type 2 | base 1.39395 1.40267 1.3039 | surge increment 0.485738 0.420467 0.571258 | OR hours/admission 1.6
+Boarding weights follower/leader 1.93404/2.58758 | ICU step-down {0: 0.20054770003402964}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10.101/13.716 | wait 0/0 | discharge 0.332551 0.271327 | placement 0 2.0465
+Type 1 | home 2 | reject 9.241/14.522 | wait 0/0 | discharge 0.295899 0.258725 | placement 2.3094 0
+Type 2 | home 1 | reject 9.9433/13.144 | wait 1.8895/3.0124 | discharge 0.337014 0.313171 | placement 0 1.6229
+==============================================================================
+[11:24:12] CCG iteration 1 | scenarios 1 | elapsed 0.0 s
+[11:24:12] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:12] SP optimal solutions 6 bound 46.338929925286386 seconds 0.662
+[11:24:13] CCG 1 LB 46.33892992528638 UB 46.338929925286386 | absolute gap 7.105427357601002e-15 | relative gap 0.000000%
+[11:24:13] Step 8 | live log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\progress_20261219_112409_21712.log
+[11:24:13] simple baseline starting | generation parameters {'tier': 'simple', 'dataset': 'fixed'}
+[11:24:13] ==============================================================================
+INSTANCE simple-hospital-4day | 4 periods | 2 types | 2 wards
+KKT/CCG | automatic (Gurobi-selected) | no time limit | absolute tolerance 1e-05 | MIPGap 0 | policy pes | placement charge 0
+Base beds 12 (including ICU) | ward beds 10 | ICU 2 | OR hours/period 6
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             2                   1                1           4                -
+1               5                   3                2           3                1
+2               5                   3                2           3                1
+Budget 5 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+2 hours each, cost 2)
+Conversion to ICU up to 1 beds total | cost/bed 1
+Surge duration L=1 | Gamma=2 | period caps [1, 1, 1, 1]
+ICU eligible [0] | waiting eligible [1] | initial queue {1: 0} | initial boarding {0: 0}
+Demand by period | constant values apply to every period
+Type 0 | base 3 (constant) | surge increment 2 (constant) | OR hours/admission 1
+Type 1 | base 2 (constant) | surge increment 2 (constant) | OR hours/admission 1
+Boarding weights follower/leader 3/4 | ICU step-down {0: 0.5}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/15 | wait 0/0 | discharge 0.5 (constant) | placement 0 2
+Type 1 | home 2 | reject 6/9 | wait 2/3 | discharge 0.5 (constant) | placement 3 0
+==============================================================================
+[11:24:13] CCG iteration 1 | scenarios 1 | elapsed 0.0 s
+[11:24:13] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:20] MP optimal solutions 4 bound 41.75 seconds 7.936
+[11:24:20] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:24:23] SP optimal solutions 5 bound 59.0 seconds 2.824
+[11:24:23] CCG 1 LB 41.75 UB 60.0 | absolute gap 18.25 | relative gap 30.416667%
+[11:24:23] CCG iteration 2 | scenarios 2 | elapsed 10.8 s
+[11:24:23] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:25:58] MP optimal solutions 5 bound 52.0 seconds 94.797
+[11:25:58] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:26:02] SP optimal solutions 5 bound 51.25 seconds 3.748
+[11:26:02] CCG 2 LB 52.0 UB 56.25 | absolute gap 4.25 | relative gap 7.555556%
+[11:26:02] CCG iteration 3 | scenarios 3 | elapsed 109.4 s
+[11:26:02] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:50:47] MP optimal solutions 3 bound 56.0 seconds 1485.45
+[11:50:47] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[11:50:49] SP optimal solutions 9 bound 57.0 seconds 1.999
+[11:50:50] CCG 3 LB 56.0 UB 56.25 | absolute gap 0.25 | relative gap 0.444444%
+[11:50:50] CCG iteration 4 | scenarios 4 | elapsed 1597.0 s
+[11:50:50] MP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[20:20:57] MP optimal solutions 5 bound 56.25 seconds 30606.597
+[20:20:58] SP | Gurobi log C:\Users\GuestOR\Documents\Projects\Harsh_reserach\Objective1\Quick-commerce-resilience\results\gurobi_20261219_112409_21712.log
+[20:21:05] SP optimal solutions 5 bound 51.25 seconds 7.224
+[20:21:05] CCG 4 LB 56.25 UB 56.25 | absolute gap 0.0 | relative gap 0.000000%
+[20:21:05] simple baseline within_tolerance LB 56.25 UB 56.25
+[20:21:05] ==============================================================================
+INSTANCE simple-hospital-4day | 4 periods | 2 types | 2 wards
+Exhaustive policy comparison | one thread per LP | policy four policies | placement charge 0.70710678
+Base beds 12 (including ICU) | ward beds 10 | ICU 2 | OR hours/period 6
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             2                   1                1           4                -
+1               5                   3                2           3                1
+2               5                   3                2           3                1
+Budget 5 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+2 hours each, cost 2)
+Conversion to ICU up to 1 beds total | cost/bed 1
+Surge duration L=1 | Gamma=2 | period caps [1, 1, 1, 1]
+ICU eligible [0] | waiting eligible [1] | initial queue {1: 0} | initial boarding {0: 0}
+Demand by period | constant values apply to every period
+Type 0 | base 3 (constant) | surge increment 2 (constant) | OR hours/admission 1
+Type 1 | base 2 (constant) | surge increment 2 (constant) | OR hours/admission 1
+Boarding weights follower/leader 3/4 | ICU step-down {0: 0.5}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/15 | wait 0/0 | discharge 0.5 (constant) | placement 0 2
+Type 1 | home 2 | reject 6/9 | wait 2/3 | discharge 0.5 (constant) | placement 3 0
+==============================================================================
+[20:21:06] ==============================================================================
+INSTANCE simple-hospital-4day | 4 periods | 2 types | 2 wards
+Exhaustive policy comparison | one thread per LP | policy four policies | placement charge 0.70710678
+Base beds 12 (including ICU) | ward beds 10 | ICU 2 | OR hours/period 6
+Unit    Base beds   Initial occupancy   Expansion/unit   Unit cost   Conversion cap
+ICU             2                   1                1           4                -
+1               5                   3                2           3                1
+2               5                   3                2           3                1
+Budget 5 | ward expansions 0/1 each | ICU units 0..1 | OR units 0..1 (+2 hours each, cost 2)
+Conversion to ICU up to 1 beds total | cost/bed 1
+Surge duration L=1 | Gamma=2 | period caps [1, 1, 1, 1]
+ICU eligible [0] | waiting eligible [1] | initial queue {1: 0} | initial boarding {0: 0}
+Demand by period | constant values apply to every period
+Type 0 | base 3 (constant) | surge increment 2 (constant) | OR hours/admission 1
+Type 1 | base 2 (constant) | surge increment 2 (constant) | OR hours/admission 1
+Boarding weights follower/leader 3/4 | ICU step-down {0: 0.5}
+Ward order [1, 2] | rejection and waiting weights shown as follower/leader
+Type 0 | home 1 | reject 10/15 | wait 0/0 | discharge 0.5 (constant) | placement 0 2
+Type 1 | home 2 | reject 6/9 | wait 2/3 | discharge 0.5 (constant) | placement 3 0
+==============================================================================
+[20:21:57] Stopped ModuleNotFoundError No module named 'matplotlib'

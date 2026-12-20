@@ -1,0 +1,2 @@
+factor,value,charge,paths,seconds,plans,central_ties,central,central_plans,optimistic,optimistic_plans,baseline,baseline_plans,charged,charged_plans,central_under_baseline,PoM,PoM_min,PoM_max,central_under_charged,PoM_charge,PoM_charge_min,PoM_charge_max
+Base,1,0.7071067811865476,33,1.5467848000043887,17,1,9.625,W2+OR,9.625,W2+OR,56.25,ICU+B1,9.625000000000002,W2+OR,60.0,3.75,3.75,3.75,9.625000000000002,0,0,0

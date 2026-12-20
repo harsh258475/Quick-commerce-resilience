@@ -1,0 +1,20 @@
+{
+  "step": 8,
+  "python": "3.14.5",
+  "numpy": "2.5.5",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "settings": {
+    "TIER": "simple",
+    "ENGINE": "kkt",
+    "TIME_LIMIT": null,
+    "THREADS": 0,
+    "TOL": 1e-05
+  },
+  "gurobi": [
+    14,
+    0,
+    0
+  ],
+  "status": "finished_check_individual_statuses",
+  "total_seconds": 32211.457927900003
+}

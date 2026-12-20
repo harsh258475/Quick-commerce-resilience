@@ -1,0 +1,4 @@
+hospital,beds,icu,ot,admissions,days,major,period,capacity,daily_admissions,nominal_per_day,discharge_fraction,theatre_hours,expected_major_hours_daily,major_ratio_basis,start_ward_fill,start_icu_fill,flex_limit
+rml,1538,139,21,82926,349,13462,2024-01-01 to 2024-12-14,LS 741 + RS 2662,237.61031518624642,237.6103151862465,0.1998152589549228,168.0,96.432664756447,reported major/admission,0.85,0.9,13
+safdarjung,2995,305,57,133997,274,35705,2024-01-01 to 2024-09-30,LS 741 + RS 2662,489.04014598540147,489.0401459854014,0.2138815420885202,456.0,325.7755474452555,reported major/admission,0.85,0.9,30
+aiims,3335,352,86,361236,365,,"FY 2024-25, institute-wide","Report 171, functional, March 2026",989.6876712328767,989.687671232876,0.39032465194252797,688.0,560.7977684651563,pooled RML and SJH assumption,0.85,0.9,35
